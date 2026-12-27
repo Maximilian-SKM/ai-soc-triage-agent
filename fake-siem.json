@@ -1,0 +1,68 @@
+{
+  "name": "fake siem",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d2b55840-709b-4d58-9432-81f9802707a9",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR-INSTANCE.app.n8n.cloud/webhook-test/soc-alert",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"alert_id\": \"DEMO-04\",\n  \"rule_name\": \"Large file access at night\",\n  \"severity\": \"low\",\n  \"source_ip\": \"10.0.0.20\",\n  \"username\": \"svc_backup\",\n  \"raw_log\": \"svc_backup read 4,000 files at 02:00 from the backup server. Same job, same time, every night for 90 days.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a17a9e35-1d34-4ca4-a9fe-5b7dbb4e8d2e",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "GMfgKC3oXzy79OgT",
+          "name": "Header Auth account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b90d013a-b703-4024-ac67-0ee2722fd8b2",
+  "meta": {
+    "instanceId": ""
+  },
+  "nodeGroups": [],
+  "id": "QZlkkDMvgFPmGXDi",
+  "tags": []
+}
